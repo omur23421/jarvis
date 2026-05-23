@@ -4,3 +4,4 @@ pyaudio>=0.2.13
 requests>=2.31.0
 # Opsiyonel
 # pyautogui>=0.9.54  # ekran görüntüsü için
+psutil>=5.9.0

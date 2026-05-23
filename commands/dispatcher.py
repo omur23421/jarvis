@@ -1,34 +1,35 @@
 """
-Komut yönlendirici - gelen komutu analiz edip doğru işleyiciye gönderir.
-AIHandler en sona eklenir çünkü hiçbir handler tanımazsa devreye girer.
+Komut yönlendirici.
 """
 
-from commands.handlers import (
-    FileHandler,
-    WebHandler,
-    SearchHandler,
-    SystemHandler,
-    TimeHandler,
-    WeatherHandler,
-)
+from commands.handlers import FileHandler, WebHandler, SearchHandler, SystemHandler, TimeHandler
 from commands.music_handler import MusicHandler
+from commands.notes_handler import NotesHandler
+from commands.alarm_handler import AlarmHandler
+from commands.mail_handler import MailHandler
+from commands.system_info_handler import SystemInfoHandler
 from commands.ai_handler import AIHandler
 from utils.config import load_config
 
 
 class CommandDispatcher:
-    def __init__(self):
+    def __init__(self, speak_func=None):
         config = load_config()
+
+        alarm = AlarmHandler()
+        alarm.speak_func = speak_func  # alarm sesli uyarı için
 
         self.handlers = [
             TimeHandler(),
-            MusicHandler(),       # Müzik
+            NotesHandler(),        # Not alma
+            AlarmHandler(),        # Alarm
+            MailHandler(),         # Mail
+            SystemInfoHandler(),   # Bilgisayar bilgisi
+            MusicHandler(),        # Müzik
             FileHandler(),
             WebHandler(),
             SearchHandler(),
-            WeatherHandler(),
-            SystemHandler(),
-            AIHandler(api_key=config.get("GEMINI_API_KEY", "")),  # En sona!
+            AIHandler(api_key=config.get("GEMINI_API_KEY", "")),  # En sona
         ]
 
     def dispatch(self, command: str) -> str:
