@@ -1,7 +1,24 @@
+# Temel
 SpeechRecognition>=3.10.0
 pyttsx3>=2.90
 pyaudio>=0.2.13
 requests>=2.31.0
-# Opsiyonel
-# pyautogui>=0.9.54  # ekran görüntüsü için
+
+# GUI
+customtkinter>=5.2.0
+
+# Sistem bilgisi
 psutil>=5.9.0
+
+# Yüz tanıma (opsiyonel)
+# opencv-python>=4.8.0
+
+# WhatsApp botu
+flask>=3.0.0
+twilio>=8.0.0
+
+# Haber (opsiyonel - newsapi.org'dan ücretsiz key al)
+# NEWS_API_KEY=.env dosyasına ekle
+
+# Hava durumu (opsiyonel - openweathermap.org'dan ücretsiz key al)
+# WEATHER_API_KEY=.env dosyasına ekle

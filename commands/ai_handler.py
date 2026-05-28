@@ -19,7 +19,7 @@ class AIHandler(BaseHandler):
     )
 
     # flash-lite daha yüksek rate limit'e sahip ve ücretsiz
-    API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-lite:generateContent"
+    API_URL  = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
 
     def __init__(self, api_key: str = ""):
         self.api_key = api_key or os.environ.get("GEMINI_API_KEY", "")
